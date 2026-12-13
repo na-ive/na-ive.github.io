@@ -3,19 +3,22 @@ title: "Intro"
 order: 1
 ---
 
-<div class="hero-sub flex items-center gap-4 mb-6">
-  <div className="h-[3px] w-8 md:w-16 bg-zinc-900"></div>
-  <p className="text-sm md:text-base font-mono uppercase tracking-[0.2em] font-black text-zinc-900">
-    Naufal Ammar
-  </p>
-</div>
-
-<h1 class="text-5xl md:text-7xl lg:text-[7rem] tracking-tighter leading-[1.05] font-black text-zinc-900 uppercase overflow-hidden">
-  <div class="hero-line block">Most of my</div>
-  <div class="hero-line block text-zinc-500">projects start</div>
-  <div class="hero-line block">as small ideas.</div>
+<h1 class="text-[2.75rem] leading-[1.08] font-bold tracking-tight text-on-surface sm:text-6xl lg:text-[4.25rem]">
+  <span class="hero-line block">Most of my projects</span>
+  <span class="hero-line block">start as <span class="text-primary">small ideas.</span></span>
 </h1>
 
-<p class="hero-sub text-lg md:text-2xl text-zinc-600 max-w-[28ch] leading-relaxed mt-4 md:mt-8 font-medium">
-  Somewhere along the way, they usually become systems. I enjoy building software, refining details, and connecting things together.
+<p class="hero-sub max-w-[46ch] text-lg leading-relaxed text-on-surface-variant md:text-xl">
+  Somewhere along the way, they usually become systems. I enjoy finding
+  what is broken or missing, refining the details, and connecting
+  things together.
 </p>
+
+<div class="hero-sub flex flex-wrap gap-3">
+  <a href="#work" class="inline-flex h-11 items-center rounded-full bg-primary px-6 text-sm font-semibold text-on-primary transition-all duration-300 ease-emph active:scale-95">
+    See selected work
+  </a>
+  <a href="#contact" class="inline-flex h-11 items-center rounded-full bg-secondary-container px-6 text-sm font-semibold text-on-secondary-container transition-all duration-300 ease-emph active:scale-95">
+    Get in touch
+  </a>
+</div>
