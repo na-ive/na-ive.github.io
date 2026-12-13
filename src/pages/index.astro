@@ -1,10 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { Intro } from '../components/sections/Intro';
 import { Hero } from '../components/sections/Hero';
-import { ZAxisCascade } from '../components/sections/ZAxisCascade';
+import { SelectedWork } from '../components/sections/SelectedWork';
 import { HowIWork } from '../components/sections/HowIWork';
+import { TopBar, FlowerMark } from '../components/ui/TopBar';
 import { getCollection, getEntry, render } from 'astro:content';
+import {
+  ShieldCheck,
+  Megaphone,
+  PuzzlePiece,
+  Wrench,
+  GithubLogo,
+  EnvelopeSimple,
+  LinkedinLogo,
+  InstagramLogo,
+  ArrowUp,
+} from '@phosphor-icons/react';
 
 const projects = (await getCollection('projects'))
   .sort((a, b) => a.data.order - b.data.order)
@@ -23,69 +34,171 @@ const processEntry = await getEntry('sections', '2-how-i-work');
 const processLines = processEntry ? processEntry.body.split('\n').map(l => l.trim()).filter(l => l !== '') : [];
 
 const capabilitiesEntry = await getEntry('sections', '4-capabilities');
+const capabilityIcons = [
+  { icon: ShieldCheck, flower: 'text-primary-container', iconColor: 'text-on-primary-container' },
+  { icon: Megaphone, flower: 'text-secondary-container', iconColor: 'text-on-secondary-container' },
+  { icon: PuzzlePiece, flower: 'text-tertiary-container', iconColor: 'text-on-tertiary-container' },
+  { icon: Wrench, flower: 'text-primary-container', iconColor: 'text-on-primary-container' },
+  { icon: GithubLogo, flower: 'text-secondary-container', iconColor: 'text-on-secondary-container' },
+];
 const capabilities = capabilitiesEntry ? capabilitiesEntry.body.split('### ').filter(s => s.trim() !== '').map((section, index) => {
   const [title, ...descLines] = section.split('\n').map(s => s.trim()).filter(s => s !== '');
   return {
     id: `0${index + 1}`,
     title,
-    desc: descLines.join(' ')
+    desc: descLines.join(' '),
+    ...(capabilityIcons[index] ?? capabilityIcons[0]),
   };
 }) : [];
+
 const heroEntry = await getEntry('sections', '1-intro');
 const { Content: HeroContent } = heroEntry ? await render(heroEntry) : { Content: null };
 
 const contactEntry = await getEntry('sections', '5-contact');
-const contactLinks = contactEntry ? [...contactEntry.body.matchAll(/- \[([^\]]+)\]\(([^)]+)\)/g)].map(m => ({ label: m[1], url: m[2] })) : [];
+const contactIcons: Record<string, typeof EnvelopeSimple> = {
+  GitHub: GithubLogo,
+  Email: EnvelopeSimple,
+  LinkedIn: LinkedinLogo,
+  Instagram: InstagramLogo,
+};
+const contactLinks = contactEntry ? [...contactEntry.body.matchAll(/- \[([^\]]+)\]\(([^)]+)\)/g)].map(m => ({
+  label: m[1],
+  url: m[2],
+  icon: contactIcons[m[1]] ?? EnvelopeSimple,
+})) : [];
+
+const year = new Date().getFullYear();
+
+/* Small-crest wave path, 30 units per period across a 2400-wide track
+   in a 28-tall viewBox (matching the displayed 2400x28 size exactly,
+   so a 5-unit stroke truly renders as 5px with no aspect distortion).
+   1200 units is exactly 40 periods, so translating the track by -50%
+   (in the wave-slide keyframes) loops seamlessly. */
+const wavePath = (() => {
+  let d = "M0 14 Q15 2 30 14";
+  for (let x = 60; x <= 2400; x += 30) d += ` T${x} 14`;
+  return d;
+})();
 ---
 
-<Layout title="Naufal Ammar" description="A curated journey through the work, thinking process, and projects of Naufal Ammar.">
-  <main class="w-full relative overflow-x-hidden selection:bg-zinc-900 selection:text-white bg-[#F4F4F5]">
-    
-    <Intro client:load />
+<Layout title="Naufal Ammar" description="Naufal Ammar. Testing, operations, and building small systems end to end.">
+  <TopBar client:load />
 
+  <main class="relative z-10 w-full overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
     <Hero client:load>
       {HeroContent && <HeroContent />}
     </Hero>
 
-    <ZAxisCascade projects={projects} client:load />
+    <SelectedWork projects={projects} client:load />
 
     <HowIWork lines={processLines} client:load />
 
-    {/* Capabilities Grid */}
-    <section class="py-32 md:py-48 px-6 md:px-12 max-w-[1400px] mx-auto w-full border-b-2 border-zinc-900">
-      <div class="mb-16 md:mb-24">
-        <p class="text-xs font-mono uppercase tracking-[0.2em] text-zinc-500 mb-4 font-bold">Capabilities</p>
-        <h2 class="text-4xl md:text-6xl tracking-tighter font-black text-zinc-900 max-w-[15ch] leading-[1.1] uppercase">
-          Systems engineering & design.
+    {/* Capabilities */}
+    <section id="capabilities" class="mx-auto w-full max-w-6xl scroll-mt-20 px-4 py-24 sm:px-6 md:py-32">
+      <div class="mb-12 md:mb-16" data-reveal>
+        <span class="inline-flex h-8 items-center rounded-lg bg-secondary-container px-3 text-xs font-semibold tracking-widest text-on-secondary-container uppercase transition-colors duration-500">
+          Capabilities
+        </span>
+        <h2 class="mt-5 max-w-[24ch] text-4xl leading-[1.1] font-bold tracking-tight text-on-surface md:text-5xl">
+          One toolkit, many kinds of problems.
         </h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-0 border-t-2 border-l-2 border-zinc-900">
-        {capabilities.map((cap, i) => (
-          <div class={`bg-white p-6 md:p-8 lg:p-12 flex flex-col justify-between border-r-2 border-b-2 border-zinc-900 hover:bg-zinc-100 transition-colors ${i === 0 ? 'md:col-span-2 lg:col-span-8' : 'md:col-span-1 lg:col-span-4'}`}>
-            <span class="text-xs font-mono font-bold text-zinc-400 mb-4 md:mb-8">{cap.id}</span>
-            <div>
-              <h3 class="text-xl md:text-2xl lg:text-3xl tracking-tight font-black text-zinc-900 mb-2 md:mb-4 uppercase min-w-0 break-words">{cap.title}</h3>
-              <p class="text-sm md:text-base text-zinc-600 font-medium max-w-[30ch] leading-relaxed">{cap.desc}</p>
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {capabilities.map((cap, i) => {
+          const Icon = cap.icon;
+          const featured = i === 0;
+          const flowerClass = featured ? 'text-primary' : cap.flower;
+          const badgeIconClass = featured ? 'text-on-primary' : cap.iconColor;
+          return (
+            <div
+              data-reveal
+              style={`transition-delay: ${i * 70}ms`}
+              class={`group relative flex flex-col overflow-hidden p-6 transition-all duration-500 ease-emph hover:-translate-y-1 sm:p-8 ${
+                featured
+                  ? 'rounded-[36px] bg-primary-container text-on-primary-container hover:rounded-[40px] md:col-span-2 lg:col-span-2'
+                  : 'rounded-[28px] bg-surface-container-low hover:rounded-[32px] hover:bg-surface-container'
+              }`}
+            >
+              {featured && (
+                <FlowerMark className="animate-spin-slower pointer-events-none absolute -top-12 -right-12 h-44 w-44 opacity-15" />
+              )}
+              <div class="relative z-10 flex items-center">
+                <span class="relative grid h-12 w-12 shrink-0 place-items-center" aria-hidden="true">
+                  <FlowerMark className={`absolute inset-0 h-full w-full transition-transform duration-700 ease-emph group-hover:rotate-45 ${flowerClass}`} />
+                  <Icon className={`relative z-10 h-5 w-5 ${badgeIconClass}`} />
+                </span>
+              </div>
+              <h3 class={`relative z-10 mt-6 text-xl leading-snug font-bold tracking-tight md:text-2xl ${featured ? 'text-on-primary-container' : 'text-on-surface'}`}>
+                {cap.title}
+              </h3>
+              <p class={`relative z-10 mt-2 text-base leading-relaxed ${featured ? 'text-on-primary-container/80' : 'text-on-surface-variant'}`}>
+                {cap.desc}
+              </p>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </section>
 
-    {/* Massive Footer */}
-    <footer class="py-32 md:py-48 px-6 md:px-12 max-w-[1400px] mx-auto w-full relative overflow-hidden bg-[#F4F4F5]">
-      <div class="flex flex-col items-center justify-center text-center relative z-10">
-        <h2 class="text-[15vw] md:text-[12vw] lg:text-[10rem] tracking-tighter font-black text-zinc-900 leading-none mb-16 uppercase">
-          Let's Connect
-        </h2>
-        <div class="flex flex-wrap justify-center gap-4 md:gap-8">
-          {contactLinks.map(link => (
-            <a href={link.url} target={link.url.startsWith('mailto:') ? undefined : "_blank"} rel={link.url.startsWith('mailto:') ? undefined : "noopener noreferrer"} class="px-8 md:px-12 py-4 md:py-5 border-2 border-zinc-900 text-zinc-900 hover:text-white hover:bg-zinc-900 transition-all duration-300 uppercase tracking-[0.2em] text-xs font-black shadow-[4px_4px_0px_0px_rgba(9,9,11,1)] hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px]">
-              {link.label}
-            </a>
-          ))}
+    {/* Contact footer, Awwwards style: big type, quiet meta row, giant name */}
+    <footer id="contact" class="mx-auto w-full max-w-6xl scroll-mt-20 px-4 pb-14 sm:px-6 md:pb-16">
+      <div
+        data-reveal
+        class="relative overflow-hidden rounded-card-lg bg-primary-container px-6 py-16 text-on-primary-container sm:px-12 md:py-24"
+      >
+        <svg viewBox="10 4 80 80" class="animate-spin-slower pointer-events-none absolute -top-36 -right-32 h-[440px] w-[440px] opacity-30" fill="currentColor" aria-hidden="true">
+          <path d="M50 4c6 0 9 6 15 7s12-2 16 2 1 10 2 16 7 9 7 15-6 9-7 15 2 12-2 16-10 1-16 2-9 7-15 7-9-6-15-7-12 2-16-2-1-10-2-16-7-9-7-15 6-9 7-15-2-12 2-16 10-1 16-2 9-7 15-7z" />
+        </svg>
+
+        <div class="relative z-10 flex flex-col items-start">
+          <h2 class="max-w-[16ch] text-5xl leading-[1.05] font-bold tracking-tight sm:text-6xl md:text-7xl">
+            Let&apos;s connect
+          </h2>
+          <p class="mt-5 max-w-[46ch] text-base leading-relaxed opacity-80 md:text-lg">
+            A question, an opportunity, or just something interesting
+            you are working on. My inbox is open.
+          </p>
+
+          <div class="mt-10 flex flex-wrap gap-3">
+            {contactLinks.map((link) => {
+              const Icon = link.icon;
+              return (
+                <a
+                  href={link.url}
+                  target={link.url.startsWith('mailto:') ? undefined : "_blank"}
+                  rel={link.url.startsWith('mailto:') ? undefined : "noopener noreferrer"}
+                  class="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-on-primary transition-all duration-300 ease-emph hover:-translate-y-0.5 active:scale-95"
+                >
+                  <Icon className="h-[18px] w-[18px]" weight="fill" aria-hidden="true" />
+                  {link.label}
+                </a>
+              );
+            })}
+          </div>
         </div>
+      </div>
+
+      {/* Animated wave separator: one thin stroke line, like the
+          reference. The track is fixed at 2400px wide so the wave
+          scale stays constant on every screen size, and it slides
+          by exactly half (25 wave periods) for a seamless loop. */}
+      <div class="relative mt-10 h-7 overflow-hidden" aria-hidden="true">
+        <svg viewBox="0 0 2400 28" class="wave-sep absolute top-0 left-0 h-full w-[2400px] max-w-none animate-[wave-slide_48s_linear_infinite] text-primary" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
+          <path d={wavePath} />
+        </svg>
+      </div>
+
+      {/* Simple closing row: copyright and name left, back to top right. */}
+      <div class="mt-10 flex items-center justify-between gap-4">
+        <p class="text-sm whitespace-nowrap text-on-surface-variant">© {year} Naufal Ammar</p>
+        <a
+          href="#"
+          class="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-surface-container-high px-5 text-sm font-semibold text-on-surface transition-colors duration-300 ease-emph hover:bg-surface-container-highest active:scale-95"
+        >
+          Back to top
+          <ArrowUp className="h-4 w-4" aria-hidden="true" />
+        </a>
       </div>
     </footer>
   </main>

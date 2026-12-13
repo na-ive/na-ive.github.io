@@ -8,22 +8,124 @@ interface Props {
 }
 
 const { title, description = "Naufal Ammar" } = Astro.props;
+
+/* Expressive "flower" shape used as backdrop + decorative mark */
+const flowerPath =
+	"M50 4c6 0 9 6 15 7s12-2 16 2 1 10 2 16 7 9 7 15-6 9-7 15 2 12-2 16-10 1-16 2-9 7-15 7-9-6-15-7-12 2-16-2-1-10-2-16-7-9-7-15 6-9 7-15-2-12 2-16 10-1 16-2 9-7 15-7z";
+
+const nameWords = "Naufal Ammar".split(" ");
+let charIndex = 0;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-palette="pond">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="description" content={description} />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+		<meta name="theme-color" id="theme-color-meta" content="#0b57d0" />
+		<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%230b57d0' d='M50 4c6 0 9 6 15 7s12-2 16 2 1 10 2 16 7 9 7 15-6 9-7 15 2 12-2 16-10 1-16 2-9 7-15 7-9-6-15-7-12 2-16 2-9 7-15 7-9-6-15-7-12 2-16-2-1-10-2-16-7-9-7-15 6-9 7-15-2-12 2-16 10-1 16-2 9-7 15-7z'/%3E%3C/svg%3E" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
-		<script>
+		<noscript>
+			<style>#intro-splash { display: none !important; }</style>
+		</noscript>
+		<script is:inline>
+			// Apply saved theme before first paint (no flash), flag JS for reveal
+			// styles, and hide page content while the intro splash plays.
+			document.documentElement.classList.add('js');
+			try {
+				var palette = localStorage.getItem('na-palette');
+				if (palette) document.documentElement.dataset.palette = palette;
+				var mode = localStorage.getItem('na-mode');
+				if (!mode) mode = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+				document.documentElement.dataset.mode = mode;
+			} catch (e) {
+				document.documentElement.dataset.mode = 'light';
+			}
+			if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+				document.documentElement.classList.add('intro-running');
+			}
 			history.scrollRestoration = 'manual';
 		</script>
 	</head>
-	<body class="min-h-svh flex flex-col relative text-zinc-900">
+	<body class="min-h-svh flex flex-col relative text-on-surface bg-surface font-sans">
+		{/* Intro splash, server rendered so it covers everything from the first paint */}
+		<div id="intro-splash" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-surface px-6" aria-hidden="true">
+			<p class="flex flex-wrap justify-center gap-x-[0.28em] overflow-hidden text-[clamp(2.75rem,10vw,6.5rem)] leading-none font-bold tracking-tight text-on-surface">
+				{nameWords.map((word) => (
+					<span class="flex overflow-hidden">
+						{word.split("").map((char) => (
+							<span class="intro-char" style={`animation-delay: ${0.15 + charIndex++ * 0.035}s`}>{char}</span>
+						))}
+					</span>
+				))}
+			</p>
+		</div>
+
+		{/* Expressive spinning backdrop shapes */}
+		<div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+			<svg
+				viewBox="10 4 80 80"
+				class="animate-spin-slower absolute -top-44 -right-32 h-[500px] w-[500px] text-primary-container opacity-70"
+				fill="currentColor"
+			>
+				<path d={flowerPath} />
+			</svg>
+			<svg
+				viewBox="10 4 80 80"
+				class="animate-spin-slower-rev absolute -bottom-36 -left-28 h-[420px] w-[420px] text-tertiary-container opacity-70"
+				fill="currentColor"
+			>
+				<path d={flowerPath} />
+			</svg>
+		</div>
+
 		<slot />
+
+		<script is:inline>
+			// End the intro: reveal content as the splash slides up, then remove it.
+			(function () {
+				var splash = document.getElementById('intro-splash');
+				window.setTimeout(function () {
+					document.documentElement.classList.remove('intro-running');
+				}, 1450);
+				window.setTimeout(function () {
+					if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
+					document.documentElement.classList.remove('intro-running');
+				}, 2150);
+			})();
+
+			// Scroll-reveal for [data-reveal] elements (Astro sections + React alike)
+			(function () {
+				var els = document.querySelectorAll('[data-reveal]');
+				if (!('IntersectionObserver' in window)) {
+					els.forEach(function (el) { el.classList.add('revealed'); });
+					return;
+				}
+				var io = new IntersectionObserver(
+					function (entries) {
+						entries.forEach(function (entry) {
+							if (entry.isIntersecting) {
+								var el = entry.target;
+								el.classList.add('revealed');
+								io.unobserve(el);
+								// After the entrance finishes, hand the element back
+								// to its own component transitions: drop the reveal
+								// attribute (and any stagger delay) so hover motion
+								// is governed by the component, not the reveal curve.
+								window.setTimeout(function () {
+									el.removeAttribute('data-reveal');
+									el.classList.remove('revealed');
+									el.style.transitionDelay = '';
+								}, 1200);
+							}
+						});
+					},
+					{ threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
+				);
+				els.forEach(function (el) { io.observe(el); });
+			})();
+		</script>
 	</body>
 </html>
