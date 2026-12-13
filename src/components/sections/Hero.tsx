@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { useReducedMotion } from "motion/react";
 import { ArrowDown } from "@phosphor-icons/react";
-import { FlowerMark, GITHUB_AVATAR } from "../ui/TopBar";
+import { FlowerMark } from "../ui/TopBar";
 
 interface Props {
   children?: React.ReactNode;
@@ -53,28 +53,35 @@ export function Hero({ children }: Props) {
       {/* The cluster is anchored to this text wrapper, so its centre
           locks to the middle of the headline block itself instead of
           the whole section (which also contains the scroll cue). */}
-      <div className="relative z-10">
-        <div className="flex max-w-2xl flex-col gap-6 md:gap-7">{children}</div>
-
-        <div className="pointer-events-none absolute top-1/2 right-0 hidden -translate-y-1/2 xl:block" aria-hidden="true">
-          <div className="relative grid h-[372px] w-[372px] place-items-center">
+      <div className="relative z-10 flex flex-col lg:block">
+        {/* Cluster sits above the headline on small screens and becomes
+            an absolute element anchored to the text block on large ones,
+            scaling down with the viewport instead of vanishing below xl. */}
+        <div className="pointer-events-none relative mb-8 shrink-0 lg:absolute lg:top-1/2 lg:right-0 lg:mb-0 lg:-translate-y-1/2" aria-hidden="true">
+          <div className="relative grid h-[190px] w-[190px] place-items-center sm:h-[240px] sm:w-[240px] lg:h-[300px] lg:w-[300px] xl:h-[372px] xl:w-[372px]">
             <span className="hero-shape absolute inset-0">
               <FlowerMark className="animate-[spin-slow_30s_linear_infinite] h-full w-full text-[color-mix(in_srgb,var(--tertiary)_60%,white)]" />
             </span>
-            <div
-              className="hero-shape relative z-10 h-[312px] w-[312px] overflow-hidden bg-surface-container-high ring-4 ring-surface"
-              style={{ borderRadius: "42% 58% 60% 40% / 45% 42% 58% 55%" }}
-            >
-              <img
-                src={`${GITHUB_AVATAR}?size=480`}
-                alt="Naufal Ammar"
-                width={312}
-                height={312}
-                className="absolute inset-0 h-full w-full scale-[1.12] object-cover"
+            {/* Solid colour blob in place of the photo, counter-rotating
+                against the flower behind it. The hero-shape wrapper
+                carries the entrance scale; the spin lives on the inner
+                div so the two transforms compose. */}
+            <div className="hero-shape relative z-10 h-[84%] w-[84%]">
+              <div
+                className="h-full w-full animate-[spin-slow-rev_45s_linear_infinite] bg-primary ring-4 ring-surface"
+                style={{ borderRadius: "42% 58% 60% 40% / 45% 42% 58% 55%" }}
               />
+              {/* Monogram stays upright while the blob rotates behind it */}
+              <span className="absolute inset-0 grid place-items-center">
+                <span className="text-[clamp(2.5rem,9vw,6rem)] leading-none font-bold tracking-tight text-on-primary">
+                  NA
+                </span>
+              </span>
             </div>
           </div>
         </div>
+
+        <div className="relative z-10 flex max-w-2xl flex-col gap-6 md:gap-7">{children}</div>
       </div>
 
       <a
