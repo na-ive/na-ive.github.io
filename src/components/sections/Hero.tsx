@@ -54,11 +54,11 @@ export function Hero({ children }: Props) {
           locks to the middle of the headline block itself instead of
           the whole section (which also contains the scroll cue). */}
       <div className="relative z-10 flex flex-col lg:block">
-        {/* Cluster sits above the headline on small screens and becomes
-            an absolute element anchored to the text block on large ones,
-            scaling down with the viewport instead of vanishing below xl. */}
-        <div className="pointer-events-none relative mb-8 shrink-0 lg:absolute lg:top-1/2 lg:right-0 lg:mb-0 lg:-translate-y-1/2" aria-hidden="true">
-          <div className="relative grid h-[190px] w-[190px] place-items-center sm:h-[240px] sm:w-[240px] lg:h-[300px] lg:w-[300px] xl:h-[372px] xl:w-[372px]">
+        {/* Cluster only appears from lg up, anchored to the text block.
+            Below that it would sit in-flow above the headline, so it
+            is hidden entirely instead of taking vertical space there. */}
+        <div className="pointer-events-none absolute top-1/2 right-0 hidden -translate-y-1/2 lg:block" aria-hidden="true">
+          <div className="relative grid h-[300px] w-[300px] place-items-center xl:h-[372px] xl:w-[372px]">
             <span className="hero-shape absolute inset-0">
               <FlowerMark className="animate-[spin-slow_30s_linear_infinite] h-full w-full text-[color-mix(in_srgb,var(--tertiary)_60%,white)]" />
             </span>
