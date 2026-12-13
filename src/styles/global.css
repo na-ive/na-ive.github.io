@@ -1,29 +1,372 @@
 @import "tailwindcss";
 
-@theme {
-  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+/* ============================================================
+   Material 3 Expressive tokens (Pixel-style)
+   Palettes are driven by a "seed" colour, like Material You
+   wallpaper theming: containers are tonal mixes of the seed
+   over the surface, so switching palette / mode re-themes
+   the whole site fluidly.
+   ============================================================ */
+
+:root {
+  color-scheme: light;
+
+  /* shape scale */
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --r-2xl: 28px;
+  --r-3xl: 36px;
+  --r-full: 999px;
+
+  /* motion: M3 emphasized easing */
+  --ease-emph: cubic-bezier(0.2, 0, 0, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  --elevation-1: 0 1px 2px rgb(0 0 0 / 0.18), 0 1px 3px 1px rgb(0 0 0 / 0.1);
+  --elevation-2: 0 1px 2px rgb(0 0 0 / 0.2), 0 2px 6px 2px rgb(0 0 0 / 0.12);
+  --elevation-3: 0 4px 8px 3px rgb(0 0 0 / 0.12), 0 1px 3px rgb(0 0 0 / 0.2);
+}
+
+/* ---- seed palettes (primary / secondary / tertiary) ---- */
+:root[data-palette="pond"] {
+  --seed: #0b57d0;
+  --seed-2: #4f6478;
+  --seed-3: #6d4fa1;
+}
+:root[data-palette="plum"] {
+  --seed: #c2185b;
+  --seed-2: #8e4a62;
+  --seed-3: #b85c1e;
+}
+:root[data-palette="sprout"] {
+  --seed: #1e8e4a;
+  --seed-2: #4c7a57;
+  --seed-3: #007a78;
+}
+:root[data-palette="coral"] {
+  --seed: #e0322b;
+  --seed-2: #9a5a50;
+  --seed-3: #7b4ea3;
+}
+:root[data-palette="amber"] {
+  --seed: #c47400;
+  --seed-2: #8a6d3b;
+  --seed-3: #007a8a;
+}
+:root:not([data-palette]) {
+  --seed: #0b57d0;
+  --seed-2: #4f6478;
+  --seed-3: #6d4fa1;
+}
+
+/* ---- light scheme ---- */
+:root {
+  --surface: color-mix(in srgb, var(--seed) 7%, #ffffff);
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: color-mix(in srgb, var(--seed) 10%, #ffffff);
+  --surface-container: color-mix(in srgb, var(--seed) 14%, #ffffff);
+  --surface-container-high: color-mix(in srgb, var(--seed) 19%, #ffffff);
+  --surface-container-highest: color-mix(in srgb, var(--seed) 24%, #ffffff);
+
+  --on-surface: color-mix(in srgb, var(--seed) 14%, #141414);
+  --on-surface-variant: color-mix(in srgb, var(--seed) 32%, #44474c);
+  --outline: color-mix(in srgb, var(--seed) 38%, #74777f);
+  --outline-variant: color-mix(in srgb, var(--seed) 18%, #c4c7c5);
+
+  --primary: var(--seed);
+  --on-primary: #ffffff;
+  --primary-container: color-mix(in srgb, var(--seed) 26%, #ffffff);
+  --on-primary-container: color-mix(in srgb, var(--seed) 82%, #000000);
+
+  --secondary: var(--seed-2);
+  --on-secondary: #ffffff;
+  --secondary-container: color-mix(in srgb, var(--seed-2) 26%, #ffffff);
+  --on-secondary-container: color-mix(in srgb, var(--seed-2) 80%, #000000);
+
+  --tertiary: var(--seed-3);
+  --on-tertiary: #ffffff;
+  --tertiary-container: color-mix(in srgb, var(--seed-3) 28%, #ffffff);
+  --on-tertiary-container: color-mix(in srgb, var(--seed-3) 80%, #000000);
+
+  --inverse-surface: color-mix(in srgb, var(--seed) 16%, #111214);
+  --inverse-on-surface: #f2f0f4;
+  --scrim: #000000;
+}
+
+/* ---- dark scheme ---- */
+:root[data-mode="dark"] {
+  color-scheme: dark;
+
+  --surface: color-mix(in srgb, var(--seed) 15%, #0e1013);
+  --surface-container-lowest: color-mix(in srgb, var(--seed) 12%, #0a0c0f);
+  --surface-container-low: color-mix(in srgb, var(--seed) 20%, #12151a);
+  --surface-container: color-mix(in srgb, var(--seed) 26%, #171b21);
+  --surface-container-high: color-mix(in srgb, var(--seed) 32%, #1d222b);
+  --surface-container-highest: color-mix(in srgb, var(--seed) 38%, #242b36);
+
+  --on-surface: color-mix(in srgb, var(--seed) 10%, #e3e3e7);
+  --on-surface-variant: color-mix(in srgb, var(--seed) 24%, #c3c6cc);
+  --outline: color-mix(in srgb, var(--seed) 30%, #8f9299);
+  --outline-variant: color-mix(in srgb, var(--seed) 24%, #43474e);
+
+  --primary: color-mix(in srgb, var(--seed) 42%, #ffffff);
+  --on-primary: color-mix(in srgb, var(--seed) 84%, #000000);
+  --primary-container: color-mix(in srgb, var(--seed) 68%, #000000);
+  --on-primary-container: color-mix(in srgb, var(--seed) 30%, #ffffff);
+
+  --secondary: color-mix(in srgb, var(--seed-2) 42%, #ffffff);
+  --on-secondary: color-mix(in srgb, var(--seed-2) 84%, #000000);
+  --secondary-container: color-mix(in srgb, var(--seed-2) 64%, #000000);
+  --on-secondary-container: color-mix(in srgb, var(--seed-2) 32%, #ffffff);
+
+  --tertiary: color-mix(in srgb, var(--seed-3) 42%, #ffffff);
+  --on-tertiary: color-mix(in srgb, var(--seed-3) 84%, #000000);
+  --tertiary-container: color-mix(in srgb, var(--seed-3) 68%, #000000);
+  --on-tertiary-container: color-mix(in srgb, var(--seed-3) 32%, #ffffff);
+
+  --inverse-surface: color-mix(in srgb, var(--seed) 12%, #e6e3e8);
+  --inverse-on-surface: #1a1c1f;
+
+  --elevation-1: 0 1px 2px rgb(0 0 0 / 0.5), 0 1px 3px 1px rgb(0 0 0 / 0.35);
+  --elevation-2: 0 1px 2px rgb(0 0 0 / 0.5), 0 2px 6px 2px rgb(0 0 0 / 0.4);
+  --elevation-3: 0 4px 8px 3px rgb(0 0 0 / 0.45), 0 1px 3px rgb(0 0 0 / 0.5);
+}
+
+/* Register colour tokens so palette / mode changes animate smoothly.
+   Registered custom properties interpolate; every colour derived from
+   them (including color-mix containers) follows along each frame.
+   This replaces the old snap, where the active swatch jumped states. */
+@property --seed { syntax: "<color>"; inherits: true; initial-value: #0b57d0; }
+@property --seed-2 { syntax: "<color>"; inherits: true; initial-value: #4f6478; }
+@property --seed-3 { syntax: "<color>"; inherits: true; initial-value: #6d4fa1; }
+@property --surface { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
+@property --surface-container-lowest { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
+@property --surface-container-low { syntax: "<color>"; inherits: true; initial-value: #f0f4f8; }
+@property --surface-container { syntax: "<color>"; inherits: true; initial-value: #e8eef3; }
+@property --surface-container-high { syntax: "<color>"; inherits: true; initial-value: #dde5ec; }
+@property --surface-container-highest { syntax: "<color>"; inherits: true; initial-value: #d5dde4; }
+@property --on-surface { syntax: "<color>"; inherits: true; initial-value: #14181d; }
+@property --on-surface-variant { syntax: "<color>"; inherits: true; initial-value: #43474e; }
+@property --outline { syntax: "<color>"; inherits: true; initial-value: #73777f; }
+@property --outline-variant { syntax: "<color>"; inherits: true; initial-value: #c3c7cf; }
+@property --primary { syntax: "<color>"; inherits: true; initial-value: #0b57d0; }
+@property --on-primary { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
+@property --primary-container { syntax: "<color>"; inherits: true; initial-value: #d3e3fd; }
+@property --on-primary-container { syntax: "<color>"; inherits: true; initial-value: #041e49; }
+@property --secondary { syntax: "<color>"; inherits: true; initial-value: #4f6478; }
+@property --on-secondary { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
+@property --secondary-container { syntax: "<color>"; inherits: true; initial-value: #d3e5f5; }
+@property --on-secondary-container { syntax: "<color>"; inherits: true; initial-value: #0c1d2e; }
+@property --tertiary { syntax: "<color>"; inherits: true; initial-value: #6d4fa1; }
+@property --on-tertiary { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
+@property --tertiary-container { syntax: "<color>"; inherits: true; initial-value: #e3ddf7; }
+@property --on-tertiary-container { syntax: "<color>"; inherits: true; initial-value: #1e103c; }
+@property --inverse-surface { syntax: "<color>"; inherits: true; initial-value: #111214; }
+@property --inverse-on-surface { syntax: "<color>"; inherits: true; initial-value: #f2f0f4; }
+
+html {
+  transition:
+    --seed 0.55s var(--ease-emph),
+    --seed-2 0.55s var(--ease-emph),
+    --seed-3 0.55s var(--ease-emph),
+    --surface 0.55s var(--ease-emph),
+    --surface-container-lowest 0.55s var(--ease-emph),
+    --surface-container-low 0.55s var(--ease-emph),
+    --surface-container 0.55s var(--ease-emph),
+    --surface-container-high 0.55s var(--ease-emph),
+    --surface-container-highest 0.55s var(--ease-emph),
+    --on-surface 0.55s var(--ease-emph),
+    --on-surface-variant 0.55s var(--ease-emph),
+    --outline 0.55s var(--ease-emph),
+    --outline-variant 0.55s var(--ease-emph),
+    --primary 0.55s var(--ease-emph),
+    --on-primary 0.55s var(--ease-emph),
+    --primary-container 0.55s var(--ease-emph),
+    --on-primary-container 0.55s var(--ease-emph),
+    --secondary 0.55s var(--ease-emph),
+    --on-secondary 0.55s var(--ease-emph),
+    --secondary-container 0.55s var(--ease-emph),
+    --on-secondary-container 0.55s var(--ease-emph),
+    --tertiary 0.55s var(--ease-emph),
+    --on-tertiary 0.55s var(--ease-emph),
+    --tertiary-container 0.55s var(--ease-emph),
+    --on-tertiary-container 0.55s var(--ease-emph),
+    --inverse-surface 0.55s var(--ease-emph),
+    --inverse-on-surface 0.55s var(--ease-emph);
+}
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  --color-surface: var(--surface);
+  --color-surface-container-lowest: var(--surface-container-lowest);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+
+  --color-secondary: var(--secondary);
+  --color-on-secondary: var(--on-secondary);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary-container: var(--on-secondary-container);
+
+  --color-tertiary: var(--tertiary);
+  --color-on-tertiary: var(--on-tertiary);
+  --color-tertiary-container: var(--tertiary-container);
+  --color-on-tertiary-container: var(--on-tertiary-container);
+
+  --color-inverse-surface: var(--inverse-surface);
+  --color-inverse-on-surface: var(--inverse-on-surface);
+
+  --radius-card: 28px;
+  --radius-card-lg: 36px;
+  --radius-chip: 8px;
+
+  --ease-emph: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  --shadow-card: var(--elevation-1);
+  --shadow-pop: var(--elevation-2);
+  --shadow-float: var(--elevation-3);
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #F4F4F5;
+  background-color: var(--surface);
 }
 
 body {
-  @apply bg-transparent text-zinc-900 antialiased selection:bg-zinc-900 selection:text-white;
-  /* Prevent iOS elastic overscroll bounce from being interpreted as scroll
-     movement by GSAP ScrollTrigger, which causes animations to jitter idle. */
+  @apply bg-surface text-on-surface antialiased;
   overscroll-behavior: none;
+  transition:
+    background-color 0.5s var(--ease-emph),
+    color 0.5s var(--ease-emph);
 }
 
-/* Sharp brutalist utilities */
-@utility brutal-border {
-  @apply border-[1.5px] border-zinc-900;
+::selection {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
 }
 
-/* Hidden until GSAP animates */
-.hero-line, .hero-sub {
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* Smooth colour morphing when palette / mode changes.
+   This MUST live in the base layer: unlayered rules beat Tailwind's
+   layered utilities regardless of specificity, so an unlayered
+   universal transition silently overrides every component's
+   transition-all/duration utilities and makes scale, translate
+   and radius hovers snap instantly instead of animating.
+   In the base layer, only elements without their own transition
+   utility fall back to this colour-only transition. */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-duration: 0.45s;
+    transition-timing-function: var(--ease-emph);
+  }
+}
+
+/* ---- Intro splash (rendered instantly by Astro, no hydration wait) ---- */
+html.intro-running {
+  overflow: hidden;
+}
+html.intro-running body > :not(#intro-splash) {
+  visibility: hidden;
+}
+#intro-splash {
+  animation: intro-exit 0.6s var(--ease-emph) 1.45s both;
+}
+.intro-flower {
+  animation: intro-pop 0.7s cubic-bezier(0.34, 1.4, 0.64, 1) 0.05s both;
+}
+.intro-avatar {
+  animation: intro-avatar-pop 0.6s cubic-bezier(0.34, 1.4, 0.64, 1) 0.05s both;
+}
+@keyframes intro-avatar-pop {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+.intro-char {
+  display: inline-block;
+  animation: intro-rise 0.55s var(--ease-emph) both;
+}
+.intro-pill {
+  transform-origin: center;
+  animation: intro-pill 0.45s var(--ease-emph) 0.55s both;
+}
+.intro-sub {
+  animation: intro-rise 0.45s var(--ease-emph) 0.7s both;
+}
+@keyframes intro-pop {
+  from { opacity: 0; transform: scale(0.5) rotate(-90deg); }
+  to { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes intro-rise {
+  from { opacity: 0; transform: translateY(36px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes intro-pill {
+  from { opacity: 0; transform: scaleX(0); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+@keyframes intro-exit {
+  from { transform: translateY(0); }
+  to { transform: translateY(-100%); visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #intro-splash {
+    display: none;
+  }
+}
+
+/* Reveal on scroll (progressive enhancement: only hidden when JS runs) */
+.js [data-reveal] {
   opacity: 0;
+  transform: translateY(28px);
+  /* Include every property hover states may change on these elements.
+     Without this, radius/colour/translate hovers on a reveal element
+     snap instantly (blink) instead of transitioning. */
+  transition-property: opacity, transform, translate, scale, rotate,
+    background-color, border-color, color, fill, stroke, border-radius, box-shadow;
+  transition-duration: 0.8s;
+  transition-timing-function: var(--ease-emph);
+}
+.js [data-reveal].revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero type and shapes start hidden only until GSAP runs; reduced motion shows them */
+.js .hero-line,
+.js .hero-sub,
+.js .hero-shape {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .hero-line,
+  .js .hero-sub,
+  .js .hero-shape {
+    opacity: 1;
+  }
 }
 
 /* Skeleton shimmer for image loading */
@@ -31,10 +374,89 @@ body {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
 }
-
 @utility skeleton {
-  background: linear-gradient(90deg, #e4e4e7 25%, #d4d4d8 50%, #e4e4e7 75%);
+  background: linear-gradient(
+    90deg,
+    var(--surface-container-high) 25%,
+    var(--surface-container-highest) 50%,
+    var(--surface-container-high) 75%
+  );
   background-size: 200% 100%;
   animation: skeleton-shimmer 1.5s ease-in-out infinite;
 }
 
+/* Slow-spinning expressive backdrop shapes (like the reference) */
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes spin-slow-rev {
+  to { transform: rotate(-360deg); }
+}
+.animate-spin-slower {
+  animation: spin-slow 70s linear infinite;
+}
+.animate-spin-slower-rev {
+  animation: spin-slow-rev 54s linear infinite;
+}
+
+/* Gentle float for hero shapes */
+@keyframes float-y {
+  from { transform: translateY(-6px) rotate(-2deg); }
+  to { transform: translateY(8px) rotate(3deg); }
+}
+.animate-float {
+  animation: float-y 6s ease-in-out infinite alternate;
+}
+
+/* M3 Expressive shape morph */
+@keyframes shape-morph {
+  0%, 100% { border-radius: 55% 45% 50% 50% / 52% 48% 52% 48%; }
+  50% { border-radius: 48% 52% 55% 45% / 45% 55% 45% 55%; }
+}
+.animate-morph {
+  animation: shape-morph 10s var(--ease-emph) infinite;
+}
+
+/* Animated wave separator (like the reference profile's wave block).
+   The track is one seamless wave pattern duplicated twice, sliding
+   by exactly half its width so the loop never jumps. */
+@keyframes wave-slide {
+  to { transform: translateX(-50%); }
+}
+
+/* Theme popup entrance: springs in from the trigger button's corner */
+@keyframes popup-pop {
+  from { opacity: 0; transform: translateY(-6px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-popup {
+  animation: popup-pop 0.28s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+  transform-origin: top right;
+}
+.wave-track {
+  animation: wave-slide 7s linear infinite;
+}
+.wave-track-slow {
+  animation: wave-slide 11s linear infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-slower,
+  .animate-spin-slower-rev,
+  .animate-float,
+  .animate-morph,
+  .wave-track,
+  .wave-track-slow,
+  .wave-sep,
+  .animate-popup,
+  .skeleton {
+    animation: none;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
