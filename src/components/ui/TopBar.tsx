@@ -87,15 +87,14 @@ export function TopBar() {
   return (
     <header className="sticky top-0 z-40 bg-surface/80 backdrop-blur-xl">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-3 px-4 sm:px-6">
-        {/* Logo: GitHub avatar */}
+        {/* Logo: initials placeholder in a squircle, plus the full name */}
         <a href="#" className="flex min-h-11 shrink-0 items-center gap-2.5 rounded-full" aria-label="Naufal Ammar, back to top">
-          <img
-            src={`${GITHUB_AVATAR}?size=80`}
-            alt="Naufal Ammar"
-            width={40}
-            height={40}
-            className="h-10 w-10 rounded-full object-cover"
-          />
+          <span
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-[14px] bg-primary-container text-sm font-bold text-on-primary-container"
+            aria-hidden="true"
+          >
+            NA
+          </span>
           <span className="text-base font-semibold tracking-tight text-on-surface">Naufal Ammar</span>
         </a>
 
