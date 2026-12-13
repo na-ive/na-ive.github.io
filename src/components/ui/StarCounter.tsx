@@ -18,9 +18,10 @@ export function StarCounter({ repo }: { repo: string }) {
   if (stars === null) return null;
 
   return (
-    <div className="flex items-center gap-1.5 px-3 py-1.5 border-[1.5px] border-zinc-900 bg-zinc-900 text-zinc-100 text-xs font-mono font-bold uppercase tracking-[0.1em] w-max">
-      <Star weight="fill" className="w-3 h-3" />
+    <span className="inline-flex h-8 shrink-0 items-center gap-1.5 text-sm font-semibold text-on-surface-variant">
+      <Star weight="fill" className="h-4 w-4 text-primary" aria-hidden="true" />
       <span>{stars}</span>
-    </div>
+      <span className="sr-only">GitHub stars</span>
+    </span>
   );
 }
