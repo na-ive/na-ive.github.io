@@ -94,6 +94,11 @@ let charIndex = 0;
 					if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
 					document.documentElement.classList.remove('intro-running');
 				}, 2150);
+				// If the hero islands failed to hydrate, don't leave the
+				// hero invisible behind its entrance-animation gates.
+				window.setTimeout(function () {
+					document.documentElement.classList.add('hero-fallback');
+				}, 3500);
 			})();
 
 			// Scroll-reveal for [data-reveal] elements (Astro sections + React alike)

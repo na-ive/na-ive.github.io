@@ -369,6 +369,18 @@ html.intro-running body > :not(#intro-splash) {
   }
 }
 
+/* Failsafe: if hydration/GSAP never runs (stale dev server, blocked
+   JS, chunk load failure), reveal the hero anyway after a grace
+   period instead of leaving it invisible forever. The inline
+   script in Layout adds this class 3.5s after load; by then the
+   GSAP entrance has already finished on the happy path, so this
+   is a no-op in normal operation. */
+html.hero-fallback .hero-line,
+html.hero-fallback .hero-sub,
+html.hero-fallback .hero-shape {
+  opacity: 1 !important;
+}
+
 /* Skeleton shimmer for image loading */
 @keyframes skeleton-shimmer {
   0% { background-position: -200% 0; }
