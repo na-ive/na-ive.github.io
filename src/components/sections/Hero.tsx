@@ -42,7 +42,7 @@ export function Hero({ children }: Props) {
     <section
       ref={container}
       id="top"
-      className="relative mx-auto flex w-full max-w-6xl flex-col justify-center px-4 pt-10 pb-16 sm:px-6 md:min-h-[calc(100svh-4rem)] md:pt-8 md:pb-20"
+      className="relative mx-auto flex w-full max-w-6xl flex-col justify-center px-4 pt-10 pb-16 min-h-[calc(100svh-4rem)] sm:px-6 md:pt-8 md:pb-20"
     >
       {/* Photo cluster on the right (wide screens), following the banner
           reference exactly: a blob-shaped photo with a slowly spinning
